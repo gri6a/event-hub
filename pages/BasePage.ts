@@ -1,9 +1,10 @@
 import { type Page } from '@playwright/test';
+import { NavBar } from './components/NavBar';
 
 export abstract class BasePage {
-  constructor(protected readonly page: Page) {}
+  readonly nav: NavBar;
 
-  async goto(path = '/'): Promise<void> {
-    await this.page.goto(path);
+  constructor(protected readonly page: Page) {
+    this.nav = new NavBar(page);
   }
 }

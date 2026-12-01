@@ -2,10 +2,14 @@ import { type Locator, type Page } from '@playwright/test';
 import { BasePage } from './BasePage';
 
 export class HomePage extends BasePage {
-  readonly getStartedLink: Locator;
+  readonly heading: Locator;
 
   constructor(page: Page) {
     super(page);
-    this.getStartedLink = page.getByRole('link', { name: 'Get started' });
+    this.heading = page.getByRole('heading', { name: 'Discover & Book Amazing Events', level: 1 });
+  }
+
+  async goto(): Promise<void> {
+    await this.page.goto('/');
   }
 }
